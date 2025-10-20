@@ -1,0 +1,63 @@
+<div class="app-shell" id="inicio">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-copy">
+        <span class="brand-copy__title">el septimo blog</span>
+        <span class="brand-copy__tagline">Resenas, articulos y obsesiones cinematograficas.</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Secciones del sitio">
+      @for (link of navLinks(); track link.label) {
+        <a [href]="link.href" [class.active]="link.active">{{ link.label }}</a>
+      }
+    </nav>
+
+    <button class="search-button" type="button" aria-label="Buscar">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+        <path
+          d="M10.5 3a7.5 7.5 0 0 1 5.916 12.067l4.258 4.257a1.25 1.25 0 0 1-1.768 1.768l-4.257-4.258A7.5 7.5 0 1 1 10.5 3Zm0 2.5a5 5 0 1 0 0 10a5 5 0 0 0 0-10Z"
+        />
+      </svg>
+    </button>
+  </header>
+
+  <main class="content" id="articulos">
+    <section class="featured" aria-labelledby="destacado-heading">
+      <h1 id="destacado-heading" class="sr-only">Articulo destacado</h1>
+      <article class="featured-card" [style.background-image]="'url(' + featuredArticle().imageUrl + ')'">
+        <div
+          class="featured-card__tint"
+          [style.background-color]="featuredArticle().tint ?? 'rgba(0,0,0,0.55)'"
+          aria-hidden="true"
+        ></div>
+        <div class="featured-card__content">
+          <p class="featured-card__date">{{ featuredArticle().date }}</p>
+          <h2 class="featured-card__title">{{ featuredArticle().title }}</h2>
+          <p class="featured-card__film">{{ featuredArticle().film }}</p>
+          <p class="featured-card__author">{{ featuredArticle().author }}</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="latest-grid" aria-label="Mas publicaciones recientes" id="resenas">
+      @for (article of latestArticles(); track article.title) {
+        <article class="grid-card" [style.background-image]="'url(' + article.imageUrl + ')'">
+          <div
+            class="grid-card__tint"
+            [style.background-color]="article.tint ?? 'rgba(0,0,0,0.55)'"
+            aria-hidden="true"
+          ></div>
+          <div class="grid-card__content">
+            <p class="grid-card__date">{{ article.date }}</p>
+            <h3 class="grid-card__title">{{ article.title }}</h3>
+            <p class="grid-card__film">{{ article.film }}</p>
+            <p class="grid-card__author">{{ article.author }}</p>
+          </div>
+        </article>
+      }
+    </section>
+  </main>
+</div>
+
+<router-outlet />
